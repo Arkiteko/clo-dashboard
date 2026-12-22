@@ -21,6 +21,7 @@ from src.risk_analytics import (
 from src.alerts import evaluate_all_alerts, evaluate_global_alerts, build_watchlist
 from src.models import AlertSeverity, AlertConfig
 from src.guidance import render_guidance_tab
+from src import servicer_tool
 from src.ui_components import (
     render_alert_banner, section_header, render_compliance_table,
     render_watchlist_table, render_alert_detail_table,
@@ -33,13 +34,6 @@ RAW_DIR = DATA_DIR / "0_raw"
 STAGING_DIR = DATA_DIR / "1_staging"
 STANDARD_DIR = DATA_DIR / "2_standard"
 PUBLISHED_DIR = DATA_DIR / "3_published"
-
-SERVICER_TOOL_VERSION = "v1.25.0"
-# Serve the public ZIP directly from Releases without loading it into Streamlit memory.
-SERVICER_TOOL_DOWNLOAD = (
-    "https://github.com/Arkiteko/clo-dashboard/releases/download/"
-    f"servicer-tool-{SERVICER_TOOL_VERSION}/ServicerReportTool-{SERVICER_TOOL_VERSION}-win64.zip"
-)
 
 # Ensure dirs exist
 RAW_DIR.mkdir(parents=True, exist_ok=True)
@@ -136,12 +130,18 @@ with st.sidebar:
     st.markdown("### CLO Warehouse Platform")
 
     st.markdown("**Monthly Servicer Report Tool**")
-    st.link_button(
-        f"Download ZIP · {SERVICER_TOOL_VERSION}",
-        SERVICER_TOOL_DOWNLOAD,
-        use_container_width=True,
+    st.download_button(
+        f"Download ZIP · {servicer_tool.VERSION}",
+        data=servicer_tool.get_zip,
+        file_name=servicer_tool.FILENAME,
+        mime="application/zip",
+        on_click="ignore",
+        width="stretch",
     )
-    st.caption("Windows x64 · 134 MB  \nExtract all files, then run `ServicerReportTool.exe`.")
+    st.caption(
+        f"Windows x64 · {servicer_tool.SIZE / 1_000_000:.0f} MB  \n"
+        "Extract all files, then run `ServicerReportTool.exe`."
+    )
     st.divider()
 
     if not df_latest.empty:
