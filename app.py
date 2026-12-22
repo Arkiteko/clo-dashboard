@@ -34,6 +34,9 @@ STAGING_DIR = DATA_DIR / "1_staging"
 STANDARD_DIR = DATA_DIR / "2_standard"
 PUBLISHED_DIR = DATA_DIR / "3_published"
 
+SERVICER_TOOL_VERSION = "v1.25.0"
+SERVICER_TOOL_RELEASES = "https://github.com/Arkiteko/servicer-report-tool/releases"
+
 # Ensure dirs exist
 RAW_DIR.mkdir(parents=True, exist_ok=True)
 PUBLISHED_DIR.mkdir(parents=True, exist_ok=True)
@@ -127,6 +130,19 @@ if not df_all.empty:
 
 with st.sidebar:
     st.markdown("### CLO Warehouse Platform")
+
+    st.markdown("**Monthly Servicer Report Tool**")
+    st.link_button(
+        f"Download ZIP · {SERVICER_TOOL_VERSION}",
+        f"{SERVICER_TOOL_RELEASES}/download/{SERVICER_TOOL_VERSION}/"
+        f"ServicerReportTool-{SERVICER_TOOL_VERSION}-win64.zip",
+        use_container_width=True,
+    )
+    st.caption(
+        f"Windows x64 · [Check for updates]({SERVICER_TOOL_RELEASES}/latest)  \n"
+        "Requires GitHub access to the tool repository."
+    )
+    st.divider()
 
     if not df_latest.empty:
         global_par = df_latest["par_amount"].sum()
