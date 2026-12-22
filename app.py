@@ -35,7 +35,11 @@ STANDARD_DIR = DATA_DIR / "2_standard"
 PUBLISHED_DIR = DATA_DIR / "3_published"
 
 SERVICER_TOOL_VERSION = "v1.25.0"
-SERVICER_TOOL_RELEASES = "https://github.com/Arkiteko/servicer-report-tool/releases"
+# Serve the public ZIP directly from Releases without loading it into Streamlit memory.
+SERVICER_TOOL_DOWNLOAD = (
+    "https://github.com/Arkiteko/clo-dashboard/releases/download/"
+    f"servicer-tool-{SERVICER_TOOL_VERSION}/ServicerReportTool-{SERVICER_TOOL_VERSION}-win64.zip"
+)
 
 # Ensure dirs exist
 RAW_DIR.mkdir(parents=True, exist_ok=True)
@@ -134,14 +138,10 @@ with st.sidebar:
     st.markdown("**Monthly Servicer Report Tool**")
     st.link_button(
         f"Download ZIP · {SERVICER_TOOL_VERSION}",
-        f"{SERVICER_TOOL_RELEASES}/download/{SERVICER_TOOL_VERSION}/"
-        f"ServicerReportTool-{SERVICER_TOOL_VERSION}-win64.zip",
+        SERVICER_TOOL_DOWNLOAD,
         use_container_width=True,
     )
-    st.caption(
-        f"Windows x64 · [Check for updates]({SERVICER_TOOL_RELEASES}/latest)  \n"
-        "Requires GitHub access to the tool repository."
-    )
+    st.caption("Windows x64 · 134 MB  \nExtract all files, then run `ServicerReportTool.exe`.")
     st.divider()
 
     if not df_latest.empty:
