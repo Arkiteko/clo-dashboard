@@ -21,7 +21,6 @@ from src.risk_analytics import (
 from src.alerts import evaluate_all_alerts, evaluate_global_alerts, build_watchlist
 from src.models import AlertSeverity, AlertConfig
 from src.guidance import render_guidance_tab
-from src import servicer_tool
 from src.ui_components import (
     render_alert_banner, section_header, render_compliance_table,
     render_watchlist_table, render_alert_detail_table,
@@ -128,21 +127,6 @@ if not df_all.empty:
 
 with st.sidebar:
     st.markdown("### CLO Warehouse Platform")
-
-    st.markdown("**Monthly Servicer Report Tool**")
-    st.download_button(
-        f"Download ZIP · {servicer_tool.VERSION}",
-        data=servicer_tool.get_zip,
-        file_name=servicer_tool.FILENAME,
-        mime="application/zip",
-        on_click="ignore",
-        width="stretch",
-    )
-    st.caption(
-        f"Windows x64 · {servicer_tool.SIZE / 1_000_000:.0f} MB  \n"
-        "Extract all files, then run `ServicerReportTool.exe`."
-    )
-    st.divider()
 
     if not df_latest.empty:
         global_par = df_latest["par_amount"].sum()
